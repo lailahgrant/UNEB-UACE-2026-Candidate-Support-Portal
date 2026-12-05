@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!--
+  UNEB UACE 2026 Candidate Support Portal (prototype)
+  Page: index.html - Question 3(a) Home page
+  Author: Kemigisa Lailah Grant - Internet Technology & Web Design (1302 ST), Victoria University
+  Built with HTML5 + one external stylesheet (styles.css).
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | UNEB UACE 2026 Candidate Support Portal</title>
+  <meta name="description" content="Exam-day steps, what to carry and malpractice reminders for UACE 2026 candidates.">
+  <!-- This is a student prototype. "noindex" keeps it out of Google so nobody
+       mistakes it for the official UNEB website. Remove it if UNEB adopts the portal. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#00244D">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <!-- Start downloading the main body font early so the text appears quickly -->
+  <link rel="preload" href="fonts/crimson-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- ONE external stylesheet for every page (Question 3b) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard and screen-reader users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <p class="notice"><strong>DISCLAIMER:</strong> This is not an official UNEB website. For official information visit <a href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer">uneb.ac.ug</a>.</p>
+
+  <!-- HEADER: portal name + navigation bar (the same on every page) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="46" height="52">
+        <span class="brand-name">UNEB UACE 2026 Candidate Support Portal</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="timetable.html">Timetable</a></li>
+          <li><a href="helpdesk.html">Help Desk</a></li>          
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Q3a: SECTION with a brief introduction + ORDERED LIST of exam-day steps -->
+    <section class="hero" aria-labelledby="welcome">
+      <div class="container">
+        <span class="eyebrow">UACE 2026 &middot; 7 November to 5 December</span>
+        <h1 id="welcome">Every answer you need on exam day, in one place</h1>
+        <p>This portal helps UACE 2026 candidates, parents and schools find the date of each paper,
+          check what may go into the examination room, and report malpractice safely. Fewer phone calls,
+          less worry, more time to revise.</p>
+        <div class="btn-row">
+          <a class="btn btn-light" href="timetable.html">View the timetable</a>
+          <a class="btn btn-outline" href="helpdesk.html">Ask the help desk</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <div class="container two-col">
+        <div>
+          <span class="eyebrow">On the day of a paper</span>
+          <h2 id="steps-title">Follow these 7 steps</h2>
+          <ol class="steps">
+            <li>Check the date, time and paper number on the <a href="timetable.html">timetable</a> the night before.</li>
+            <li>Pack your approved items (see the list below) and keep your index number with you.</li>
+            <li>Arrive at the examination centre at least <strong>30 minutes</strong> before the paper starts.</li>
+            <li>Leave your phone and any banned items outside the examination room.</li>
+            <li>Sit only at the place marked with your index number and listen to the supervisor's instructions.</li>
+            <li>Write your index number and name clearly on every answer booklet before you start.</li>
+            <li>Stop writing when told, hand in all your work, and leave the room quietly.</li>
+          </ol>
+        </div>
+
+        <aside class="card sky" aria-labelledby="need-help">
+          <h3 id="need-help">Need help right now?</h3>
+          <p>Ask about a paper, a missing index number or a centre problem. A parent or school can ask too.</p>
+          <p><a class="btn" href="helpdesk.html">Send an enquiry</a></p>
+          <p class="hint">Every candidate's case is handled in confidence.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Q3a: SECTION with an UNORDERED LIST (square bullet points) of items to carry / not to carry -->
+    <section class="section" aria-labelledby="items-title">
+      <div class="container">
+        <span class="eyebrow">The examination room</span>
+        <h2 id="items-title">What to carry, and what to leave behind</h2>
+        <div class="card">
+          <ul class="square">
+            <li class="yes"><span class="tag">Carry</span> Two or more blue or black pens that work</li>
+            <li class="yes"><span class="tag">Carry</span> A pencil, eraser, ruler and mathematical set</li>
+            <li class="yes"><span class="tag">Carry</span> A simple, non-programmable calculator, only for papers that allow it</li>
+            <li class="yes"><span class="tag">Carry</span> Your school identity card and your index number</li>
+            <li class="no"><span class="tag">Do not carry</span> Mobile phones, smart watches or earphones</li>
+            <li class="no"><span class="tag">Do not carry</span> Notes, textbooks, revision papers or written-on paper</li>
+            <li class="no"><span class="tag">Do not carry</span> Bags, pencil cases with writing inside, or programmable calculators</li>
+            <li class="no"><span class="tag">Do not carry</span> "Leaked" papers bought online: they are fake and lead to malpractice cases</li>
+          </ul>
+        </div>
+        <p class="hint">Always follow the instructions of your centre supervisor and the official UNEB guidelines.</p>
+      </div>
+    </section>
+
+    <!-- Q3a: ARTICLE with an official reminder about malpractice: heading + 2 (or more) paragraphs -->
+    <section class="section" aria-label="Official reminder">
+      <div class="container">
+        <article class="reminder" aria-labelledby="reminder-title">
+          <header>
+            <span class="eyebrow">Official reminder</span>
+            <h2 id="reminder-title">Examination malpractice: protect your results</h2>
+            <p>From the UNEB Secretariat &middot; <time datetime="2026-11-07">7 November 2026</time> &middot; sample text for this prototype</p>
+          </header>
+          <p>Examination malpractice is any act that gives a candidate an unfair advantage. It includes copying,
+            bringing notes or phones into the room, impersonation (another person sitting the paper for you),
+            helping other candidates, and buying or sharing so-called "leaked" papers on WhatsApp or social media.</p>
+          <p>Where malpractice is proven, the results of the candidates involved may be withheld or cancelled, and
+            the people who organised it may be reported to the police. Do not risk two years of hard work for one paper.</p>
+          <p>If you see or hear of malpractice, report it in confidence through the
+            <a href="helpdesk.html">help desk</a> (choose the topic "Report malpractice") or speak to your centre supervisor.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: contact details, physical address and copyright (the same on every page) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <section aria-labelledby="footer-contact">
+        <h2 id="footer-contact">Contact the help desk</h2>
+        <!-- Sample contact details for the prototype: replace with the official ones -->
+        <ul>
+          <li>Phone: <a href="tel:+256000000000">+256 774 811 651</a> </li>
+          <li>Email: <a href="mailto:helpdesk@example.com">helpdesk@example.com</a> </li>
+          <li>Open: Monday to Saturday, 8:00 am to 6:00 pm during the examinations</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="footer-address">
+        <h2 id="footer-address">Physical address</h2>
+        <address>
+          Uganda National Examinations Board<br>
+          Plot 35, Martyrs Way, Ntinda<br>
+          P.O. Box 7066, Kampala, Uganda
+        </address>
+      </section>
+
+      <nav aria-labelledby="footer-links">
+        <h2 id="footer-links">Quick links</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="timetable.html">Timetable</a></li>
+          <li><a href="helpdesk.html">Help desk and malpractice reports</a></li>          
+          <!-- <li><a href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer">Official UNEB website (opens in a new tab)</a></li> -->
+        </ul>
+      </nav>
+    </div>
+
+    <div class="copyright">
+      <p>&copy; 2026 UNEB UACE 2026 Candidate Support Portal. All rights reserved.</p>
+      <p>Designed and built by Kemigisa Lailah Grant, Victoria University, for Internet Technology &amp; Web Design (1302 ST).</p>
+    </div>
+  </footer>
+</body>
+</html>

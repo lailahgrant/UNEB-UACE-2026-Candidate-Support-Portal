@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+  UNEB UACE 2026 Candidate Support Portal (prototype)
+  Page: about.html - Fourth page of my choice: About Us
+  Author: Kemigisa Lailah Grant - Internet Technology & Web Design (1302 ST), Victoria University
+  Built with HTML5 + one external stylesheet (styles.css). No JavaScript.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | UNEB UACE 2026 Candidate Support Portal</title>
+  <meta name="description" content="About the UACE 2026 Candidate Support Portal: mission, vision and services.">
+  <!-- This is a student prototype. "noindex" keeps it out of Google so nobody
+       mistakes it for the official UNEB website. Remove it if UNEB adopts the portal. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#00244D">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <!-- Start downloading the main body font early so the text appears quickly -->
+  <link rel="preload" href="fonts/crimson-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- ONE external stylesheet for every page (Question 3b) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard and screen-reader users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <p class="notice"><strong>DISCLAIMER:</strong> This is not an official UNEB website. For official information visit <a href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer">uneb.ac.ug</a>.</p>
+
+  <!-- HEADER: portal name + navigation bar (the same on every page) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="46" height="52">
+        <span class="brand-name">UNEB UACE 2026 Candidate Support Portal</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About Us</a></li>
+          <li><a href="timetable.html">Timetable</a></li>
+          <li><a href="helpdesk.html">Help Desk</a></li>          
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="about-title">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">Home</a> &rsaquo; About Us</p>
+        <h1 id="about-title">About us</h1>
+        <p>Why this portal exists, what it does and who it serves: one calm, clear place for UACE 2026 information.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-title">
+      <div class="container two-col">
+        <div>
+          <span class="eyebrow">Why the portal</span>
+          <h2 id="why-title">From busy phone lines to answers in seconds</h2>
+          <p class="lead">During the examinations, UNEB receives many calls from candidates and parents asking the same
+            questions: When is my paper? What can I carry? Where do I report malpractice?</p>
+          <p>The UACE 2026 Candidate Support Portal answers those questions on one small, fast website that works on any phone,
+            even on a small data bundle. Every page looks the same, so nobody gets lost.</p>
+        </div>
+        <div class="grid">
+          <div class="card"><p class="stat">4</p><p>simple pages: Home, Timetable, Help Desk and About Us</p></div>
+          <div class="card sky"><p class="stat">24/7</p><p>access to the timetable and exam-day guidance</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="mvs-title">
+      <div class="container">
+        <h2 id="mvs-title">Mission, vision and values</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Our mission</h3>
+            <p>To give every UACE candidate, parent and school clear, correct examination information in one place,
+              quickly and free of charge.</p>
+          </div>
+          <div class="card bronze">
+            <h3>Our vision</h3>
+            <p>Examinations where no candidate misses a paper or breaks a rule simply because they could not find the information.</p>
+          </div>
+          <div class="card sky">
+            <h3>Our values</h3>
+            <p>Fairness, integrity, confidentiality and plain language for everyone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title">What we offer</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Paper timetable</h3>
+            <p>Dates, papers, start times and durations in one table you can read on a phone or print.</p>
+            <p><a href="timetable.html">See the timetable</a></p>
+          </div>
+          <div class="card">
+            <h3>Exam-day guidance</h3>
+            <p>Step-by-step advice for the day of a paper and the list of items to carry or leave behind.</p>
+            <p><a href="index.html">Read the guidance</a></p>
+          </div>
+          <div class="card">
+            <h3>Help desk</h3>
+            <p>A short form for questions and confidential malpractice reports, answered by the support team.</p>
+            <p><a href="helpdesk.html">Contact the help desk</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <details>
+          <summary>Is this the official UNEB website?</summary>
+          <p>No. This is a student prototype built to show how such a portal could work. Official information is on
+            <a href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer">uneb.ac.ug</a> (opens in a new tab).</p>
+        </details>
+        <details>
+          <summary>How do I know a website is genuine?</summary>
+          <p>Check the address carefully, look for the padlock (HTTPS) in the browser bar, and never pay anyone who offers
+            "leaked" papers or results changes. Those are scams.</p>
+        </details>
+        <details>
+          <summary>Does the portal use a lot of data?</summary>
+          <p>No. It has no videos, no large photos and no tracking scripts. Each page is a few kilobytes of text,
+            and the fonts and styles are downloaded only once.</p>
+        </details>
+        <details>
+          <summary>Who built the portal?</summary>
+          <p>Kemigisa Lailah Grant, a student at Victoria University, as part of the Internet Technology &amp; Web Design course.
+            It is built with HTML5 and CSS3 and hosted on Netlify.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: contact details, physical address and copyright (the same on every page) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <section aria-labelledby="footer-contact">
+        <h2 id="footer-contact">Contact the help desk</h2>
+        <!-- Sample contact details for the prototype: replace with the official ones -->
+        <ul>
+          <li>Phone: <a href="tel:+256000000000">+256 774 811 651</a> </li>
+          <li>Email: <a href="mailto:helpdesk@example.com">helpdesk@example.com</a> </li>
+          <li>Open: Monday to Saturday, 8:00 am to 6:00 pm during the examinations</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="footer-address">
+        <h2 id="footer-address">Physical address</h2>
+        <address>
+          Uganda National Examinations Board<br>
+          Plot 35, Martyrs Way, Ntinda<br>
+          P.O. Box 7066, Kampala, Uganda
+        </address>
+      </section>
+
+      <nav aria-labelledby="footer-links">
+        <h2 id="footer-links">Quick links</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="timetable.html">Timetable</a></li>
+          <li><a href="helpdesk.html">Help desk and malpractice reports</a></li>          
+          <!-- <li><a href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer">Official UNEB website (opens in a new tab)</a></li> -->
+        </ul>
+      </nav>
+    </div>
+
+    <div class="copyright">
+      <p>&copy; 2026 UNEB UACE 2026 Candidate Support Portal. All rights reserved.</p>
+      <p>Designed and built by Kemigisa Lailah Grant, Victoria University, for Internet Technology &amp; Web Design (1302 ST).</p>
+    </div>
+  </footer>
+</body>
+</html>

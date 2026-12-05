@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<!--
+  UNEB UACE 2026 Candidate Support Portal (prototype)
+  Page: timetable.html - Question 3(b) Timetable page
+  Author: Kemigisa Lailah Grant - Internet Technology & Web Design (1302 ST), Victoria University
+  Built with HTML5 + one external stylesheet (styles.css). No JavaScript.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timetable | UNEB UACE 2026 Candidate Support Portal</title>
+  <meta name="description" content="Sample UACE 2026 paper timetable: dates, subjects, papers, times and durations.">
+  <!-- This is a student prototype. "noindex" keeps it out of Google so nobody
+       mistakes it for the official UNEB website. Remove it if UNEB adopts the portal. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#00244D">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <!-- Start downloading the main body font early so the text appears quickly -->
+  <link rel="preload" href="fonts/crimson-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- ONE external stylesheet for every page (Question 3b) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard and screen-reader users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <p class="notice"><strong>DISCLAIMER:</strong> This is not an official UNEB website. For official information visit <a href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer">uneb.ac.ug</a>.</p>
+  <!-- HEADER: portal name + navigation bar (the same on every page) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="46" height="52">
+        <span class="brand-name">UNEB UACE 2026 Candidate Support Portal</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="timetable.html" aria-current="page">Timetable</a></li>
+          <li><a href="helpdesk.html">Help Desk</a></li>          
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="tt-title">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Timetable</p>
+        <h1 id="tt-title">UACE 2026 paper timetable</h1>
+        <p>A sample of 12 papers between 7 November and 5 December 2026. Find your subject, then note
+          the date, the paper, the start time and how long you have.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Timetable">
+      <div class="container">
+        <!-- Q3b: HTML TABLE with caption, visible borders, column headings,
+             one cell spanning TWO COLUMNS (colspan) and one cell spanning TWO ROWS (rowspan).
+             The wrapper scrolls sideways on small phones; tabindex lets keyboard users scroll it. -->
+        <div class="table-wrap" role="region" aria-labelledby="tt-caption" tabindex="0">
+          <table>
+            <caption id="tt-caption">Sample UACE 2026 timetable (7 November to 5 December 2026)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Subject</th>
+                <th scope="col">Paper</th>
+                <th scope="col">Time</th>
+                <th scope="col">Duration</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <th scope="row"><time datetime="2026-11-09">Mon 9 Nov</time></th>
+            <td>General Paper</td>
+            <td>Paper 1</td>
+            <td><time datetime="09:00">9:00 am</time></td>
+            <td>2 hrs 30 min</td>
+          </tr>
+          <tr>
+  <!-- ROWSPAN: one date covers two papers (morning + afternoon) -->
+            <th scope="row" rowspan="2"><time datetime="2026-11-10">Tue 10 Nov</time></th>
+            <td>Mathematics</td>
+            <td>Paper 1</td>
+            <td><time datetime="09:00">9:00 am</time></td>
+            <td>3 hrs</td>
+          </tr>
+          <tr>
+            <td>Economics</td>
+            <td>Paper 1</td>
+            <td><time datetime="14:00">2:00 pm</time></td>
+            <td>3 hrs</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-11-11">Wed 11 Nov</time></th>
+            <td>Physics</td>
+            <td>Paper 1</td>
+            <td><time datetime="09:00">9:00 am</time></td>
+            <td>2 hrs 30 min</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-11-12">Thu 12 Nov</time></th>
+            <td>Biology</td>
+            <td>Paper 1</td>
+            <td><time datetime="09:00">9:00 am</time></td>
+            <td>2 hrs 30 min</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-11-16">Mon 16 Nov</time></th>
+            <td>Chemistry</td>
+            <td>Paper 1</td>
+            <td><time datetime="09:00">9:00 am</time></td>
+            <td>2 hrs 45 min</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-11-17">Tue 17 Nov</time></th>
+            <td>Physics</td>
+            <td>Paper 3 (Practical)</td>
+            <!-- COLSPAN: one cell covers the Time AND Duration columns -->
+            <td colspan="2" class="merged">Session times set by each centre: check with your supervisor</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-11-20">Fri 20 Nov</time></th>
+            <td>History</td>
+            <td>Paper 1</td>
+            <td><time datetime="09:00">9:00 am</time></td>
+            <td>3 hrs</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-11-23">Mon 23 Nov</time></th>
+            <td>Literature in English</td>
+            <td>Paper 1</td>
+            <td><time datetime="14:00">2:00 pm</time></td>
+            <td>3 hrs</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-11-25">Wed 25 Nov</time></th>
+            <td>Geography</td>
+            <td>Paper 1</td>
+            <td><time datetime="09:00">9:00 am</time></td>
+            <td>3 hrs</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-12-03">Thu 3 Dec</time></th>
+            <td>Subsidiary ICT</td>
+            <td>Paper 1</td>
+            <td><time datetime="09:00">9:00 am</time></td>
+            <td>2 hrs 30 min</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-12-04">Fri 4 Dec</time></th>
+            <td>Entrepreneurship Education</td>
+            <td>Paper 1</td>
+            <td><time datetime="14:00">2:00 pm</time></td>
+            <td>2 hrs 30 min</td>
+          </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5">Always confirm dates and times on the official UNEB timetable and with your school.</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="key">
+          <span>Morning papers start at 9:00 am</span>
+          <span>Afternoon papers start at 2:00 pm</span>
+          <span>Arrive 30 minutes early</span>
+        </div>
+
+        <div class="grid mt">
+          <div class="card">
+            <h3>Two papers on one day?</h3>
+            <p>Eat and drink something between the papers and rest. Do not discuss the morning paper's answers: focus on the next one.</p>
+          </div>
+          <div class="card bronze">
+            <h3>Missed a paper?</h3>
+            <p>Tell your head teacher or centre supervisor straight away and send an enquiry through the <a href="helpdesk.html">help desk</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: contact details, physical address and copyright (the same on every page) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <section aria-labelledby="footer-contact">
+        <h2 id="footer-contact">Contact the help desk</h2>
+        <!-- Sample contact details for the prototype: replace with the official ones -->
+        <ul>
+          <li>Phone: <a href="tel:+256000000000">+256 774 811 651</a> </li>
+          <li>Email: <a href="mailto:helpdesk@example.com">helpdesk@example.com</a> </li>
+          <li>Open: Monday to Saturday, 8:00 am to 6:00 pm during the examinations</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="footer-address">
+        <h2 id="footer-address">Physical address</h2>
+        <address>
+          Uganda National Examinations Board<br>
+          Plot 35, Martyrs Way, Ntinda<br>
+          P.O. Box 7066, Kampala, Uganda
+        </address>
+      </section>
+
+      <nav aria-labelledby="footer-links">
+        <h2 id="footer-links">Quick links</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="timetable.html">Timetable</a></li>
+          <li><a href="helpdesk.html">Help desk and malpractice reports</a></li>         
+          <!-- <li><a href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer">Official UNEB website (opens in a new tab)</a></li> -->
+        </ul>
+      </nav>
+    </div>
+
+    <div class="copyright">
+      <p>&copy; 2026 UNEB UACE 2026 Candidate Support Portal. All rights reserved.</p>
+      <p>Designed and built by Kemigisa Lailah Grant, Victoria University, for Internet Technology &amp; Web Design (1302 ST).</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!--
+  UNEB UACE 2026 Candidate Support Portal (prototype)
+  Page: helpdesk.html - Question 3(c) Help Desk page
+  Author: Kemigisa Lailah Grant - Internet Technology & Web Design (1302 ST), Victoria University
+  Built with HTML5 + one external stylesheet (styles.css). No JavaScript.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help Desk | UNEB UACE 2026 Candidate Support Portal</title>
+  <meta name="description" content="Send a question or report malpractice to the UACE 2026 help desk.">
+  <!-- This is a student prototype. "noindex" keeps it out of Google so nobody
+       mistakes it for the official UNEB website. Remove it if UNEB adopts the portal. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#00244D">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <!-- Start downloading the main body font early so the text appears quickly -->
+  <link rel="preload" href="fonts/crimson-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- ONE external stylesheet for every page (Question 3b) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard and screen-reader users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <p class="notice"><strong>DISCLAIMER:</strong> This is not an official UNEB website. For official information visit <a href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer">uneb.ac.ug</a>.</p>
+
+  <!-- HEADER: portal name + navigation bar (the same on every page) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="46" height="52">
+        <span class="brand-name">UNEB UACE 2026 Candidate Support Portal</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="timetable.html">Timetable</a></li>
+          <li><a href="helpdesk.html" aria-current="page">Help Desk</a></li>          
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hd-title">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Help Desk</p>
+        <h1 id="hd-title">Help desk</h1>
+        <p>Candidates, parents and schools can send a question or report malpractice here.
+          Fields marked <span aria-hidden="true">*</span> are required.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Enquiry form">
+      <div class="container two-col">
+
+        <!-- Q3c: ENQUIRY FORM
+             method="post": the details travel in the request body, not the address bar.
+             The live site uses HTTPS, which encrypts them on the way.
+             data-netlify="true": Netlify Forms collects the submissions (no server code needed).
+             action="thanks.html": the page shown after a successful submission. -->
+        <form class="card form-card" name="enquiry" method="post" action="thanks.html"
+              data-netlify="true" data-netlify-honeypot="bot-field">
+
+          <!-- Hidden fields used by Netlify Forms -->
+          <input type="hidden" name="form-name" value="enquiry">
+          <p class="hidden-trap">
+            <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <fieldset>
+            <legend>About you</legend>
+
+            <div class="field">
+              <label for="fullname">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="fullname" name="fullname" autocomplete="name" required minlength="3" maxlength="80">
+              <span class="error-msg">Error: please enter your full name.</span>
+            </div>
+
+            <div class="field">
+              <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+              <span class="error-msg">Error: enter an email address like name@gmail.com.</span>
+            </div>
+
+            <div class="field">
+              <label for="phone">Telephone number <span class="req" aria-hidden="true">*</span></label>
+              <!-- pattern: a 0 followed by exactly 9 digits = a 10-digit Ugandan mobile number, e.g. 0772123456 -->
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"
+                     required pattern="0[0-9]{9}" maxlength="10" aria-describedby="phone-hint">
+              <span class="hint" id="phone-hint">10 digits starting with 0, e.g. 0772123456</span>
+              <span class="error-msg">Error: use 10 digits starting with 0.</span>
+            </div>
+
+            <div class="field">
+              <label for="indexno">UACE index number <span class="req" aria-hidden="true">*</span></label>
+              <!--
+                INDEX NUMBER PATTERN:  U[0-9]{4}/[0-9]{3}
+                  U        -> the letter U (capital), as UNEB index numbers start with it
+                  [0-9]{4} -> exactly 4 digits: the examination CENTRE number, e.g. 0123
+                  /        -> a forward slash that separates centre and candidate
+                  [0-9]{3} -> exactly 3 digits: the CANDIDATE's number at that centre, e.g. 501
+                Valid example: U0123/501     Invalid: u123/5, U0123-501, 0123/501
+                A parent or school may type the candidate's index number.
+              -->
+              <input type="text" id="indexno" name="indexno" required pattern="U[0-9]{4}/[0-9]{3}"
+                     maxlength="9" placeholder="U0123/501" autocomplete="off" aria-describedby="index-hint"
+                     title="The letter U, 4 digits, a slash, then 3 digits, e.g. U0123/501">
+              <span class="hint" id="index-hint">Format: U + 4-digit centre number / 3-digit candidate number, e.g. U0123/501</span>
+              <span class="error-msg">Error: use the format U0123/501.</span>
+            </div>
+
+            <div class="field">
+              <label for="district">District <span class="req" aria-hidden="true">*</span></label>
+              <!-- Drop-down list of districts. The first option has an empty value, so "required" forces a real choice. -->
+              <select id="district" name="district" required>
+                <option value="">Choose your district</option>
+                <option value="Arua">Arua</option>
+                <option value="Gulu">Gulu</option>
+                <option value="Jinja">Jinja</option>
+                <option value="Kabale">Kabale</option>
+                <option value="Kampala">Kampala</option>
+                <option value="Lira">Lira</option>
+                <option value="Masaka">Masaka</option>
+                <option value="Mbale">Mbale</option>
+                <option value="Mbarara">Mbarara</option>
+                <option value="Wakiso">Wakiso</option>
+                <option value="Other">Other district</option>
+              </select>
+              <span class="error-msg">Error: choose a district.</span>
+            </div>
+          </fieldset>
+
+          <!-- Radio buttons: only ONE can be chosen because they share name="asker" -->
+          <fieldset>
+            <legend>I am a <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices">
+              <label><input type="radio" name="asker" value="Candidate" required> Candidate</label>
+              <label><input type="radio" name="asker" value="Parent"> Parent or guardian</label>
+              <label><input type="radio" name="asker" value="School"> School</label>
+            </div>
+          </fieldset>
+
+          <!-- Check boxes: several topics can be ticked -->
+          <fieldset>
+            <legend>Topic of my enquiry</legend>
+            <div class="choices">
+              <label><input type="checkbox" name="topic" value="Timetable"> Timetable and dates</label>
+              <label><input type="checkbox" name="topic" value="Allowed items"> What I may carry</label>
+              <label><input type="checkbox" name="topic" value="Index number"> Index number or registration</label>
+              <label><input type="checkbox" name="topic" value="Centre"> Examination centre</label>
+              <label><input type="checkbox" name="topic" value="Malpractice"> Report malpractice</label>
+              <label><input type="checkbox" name="topic" value="Results"> Results</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="message">Your message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" required minlength="10" maxlength="1000"
+                      aria-describedby="msg-hint"></textarea>
+            <span class="hint" id="msg-hint">Up to 1,000 characters. Do not include passwords or PINs.</span>
+            <span class="error-msg">Error: please write your question (at least 10 characters).</span>
+          </div>
+
+          <!-- Consent (Data Protection and Privacy Act, 2019) -->
+          <div class="field choices">
+            <label><input type="checkbox" name="consent" value="yes" required>
+              I agree that UNEB may use these details only to answer this enquiry. <span class="req" aria-hidden="true">*</span></label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn">Submit enquiry</button>
+            <button type="reset" class="btn btn-bronze">Clear form</button>
+          </div>
+        </form>
+
+        <aside>
+          <div class="side-note">
+            <h2>Official UNEB website</h2>
+            <p>For official notices, timetables and results, open the UNEB website. It opens in a new tab, so this form stays open.</p>
+            <!-- "UNEB SITE" button: a tiny separate form whose action is the UNEB site and
+                 whose target="_blank" opens it in a NEW TAB. It is kept OUTSIDE the enquiry
+                 form, so none of the visitor's details are ever sent to another site. -->
+            <form action="https://uneb.ac.ug" method="get" target="_blank">
+              <button type="submit" class="btn">UNEB SITE</button>
+            </form>
+          </div>
+
+          <div class="card bronze mt">
+            <h3>Reporting malpractice?</h3>
+            <p>Tick "Report malpractice" and describe what, where and when. You do not have to give the names of other candidates.</p>
+          </div>
+
+          <div class="card sky mt">
+            <h3>Your privacy</h3>
+            <p>We ask only for what we need to reply. The details are sent over HTTPS and kept private, in line with the Data Protection and Privacy Act, 2019.</p>
+            <p class="hint">Please avoid submitting real personal details on unsecure networks.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: contact details, physical address and copyright (the same on every page) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <section aria-labelledby="footer-contact">
+        <h2 id="footer-contact">Contact the help desk</h2>
+        <!-- Sample contact details for the prototype: replace with the official ones -->
+        <ul>
+          <li>Phone: <a href="tel:+256000000000">+256 774 811 651</a> </li>
+          <li>Email: <a href="mailto:helpdesk@example.com">helpdesk@example.com</a> </li>
+          <li>Open: Monday to Saturday, 8:00 am to 6:00 pm during the examinations</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="footer-address">
+        <h2 id="footer-address">Physical address</h2>
+        <address>
+          Uganda National Examinations Board<br>
+          Plot 35, Martyrs Way, Ntinda<br>
+          P.O. Box 7066, Kampala, Uganda
+        </address>
+      </section>
+
+      <nav aria-labelledby="footer-links">
+        <h2 id="footer-links">Quick links</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="timetable.html">Timetable</a></li>
+          <li><a href="helpdesk.html">Help desk and malpractice reports</a></li>          
+          <!-- <li><a href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer">Official UNEB website (opens in a new tab)</a></li> -->
+        </ul>
+      </nav>
+    </div>
+
+    <div class="copyright">
+      <p>&copy; 2026 UNEB UACE 2026 Candidate Support Portal. All rights reserved.</p>
+      <p>Designed and built by Kemigisa Lailah Grant, Victoria University, for Internet Technology &amp; Web Design (1302 ST).</p>
+    </div>
+  </footer>
+</body>
+</html>

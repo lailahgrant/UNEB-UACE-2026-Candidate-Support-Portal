@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" role="img" aria-labelledby="t">
+  <title id="t">UACE 2026 Candidate Support Portal logo</title>
+  <!-- Shield shape: blue body with a light-blue rim, white tick = "you are ready" -->
+  <path d="M4 4h56v30c0 18-12.5 29.5-28 34C16.5 63.5 4 52 4 34z" fill="#003DA5" stroke="#53C3EE" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M18 34l9 9 19-20" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
